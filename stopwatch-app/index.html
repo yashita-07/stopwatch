@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stopwatch App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="sw-root">
+
+    <div class="sw-header">
+      <div class="sw-title">Stopwatch</div>
+      <div class="sw-subtitle">Precision time tracker</div>
+    </div>
+
+    <div class="sw-clock-card">
+      <div class="sw-ring"></div>
+      <div class="sw-ring2"></div>
+
+      <div class="sw-status-dot" id="statusBadge">
+        <span class="dot"></span>
+        <span id="statusText">Ready</span>
+      </div>
+
+      <div class="sw-display" id="display">
+        00:00<span class="ms" id="msDisplay">.000</span>
+      </div>
+
+      <div class="sw-lap-current" id="lapCurrent"></div>
+
+      <div class="sw-controls">
+        <button class="sw-btn sw-btn-secondary" id="resetBtn" disabled>
+          <svg class="sw-btn-icon" viewBox="0 0 18 18" fill="none">
+            <path d="M3 9a6 6 0 1 0 1.5-3.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M3 4.5V9h4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Reset
+        </button>
+
+        <button class="sw-btn sw-btn-primary" id="startStopBtn">
+          <svg class="sw-btn-icon" id="startStopIcon" viewBox="0 0 18 18" fill="none">
+            <polygon points="5,3 15,9 5,15" fill="currentColor"/>
+          </svg>
+          <span id="startStopLabel">Start</span>
+        </button>
+
+        <button class="sw-btn sw-btn-secondary" id="lapBtn" disabled>
+          <svg class="sw-btn-icon" viewBox="0 0 18 18" fill="none">
+            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M9 6v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          Lap
+        </button>
+      </div>
+    </div>
+
+    <div class="sw-stats-row">
+      <div class="sw-stat">
+        <div class="sw-stat-label">Laps</div>
+        <div class="sw-stat-value" id="statLaps">—</div>
+      </div>
+      <div class="sw-stat">
+        <div class="sw-stat-label">Best</div>
+        <div class="sw-stat-value best-val" id="statBest">—</div>
+      </div>
+      <div class="sw-stat">
+        <div class="sw-stat-label">Avg</div>
+        <div class="sw-stat-value" id="statAvg">—</div>
+      </div>
+    </div>
+
+    <div class="sw-separator"></div>
+
+    <div class="sw-laps-section">
+      <div class="sw-laps-header">
+        <div class="sw-laps-title">Lap Times</div>
+        <button class="sw-clear-btn" id="clearBtn">Clear all</button>
+      </div>
+      <div class="sw-laps-list" id="lapsList">
+        <div class="sw-empty-laps" id="emptyMsg">No laps recorded yet</div>
+      </div>
+    </div>
+
+    <div class="sw-keyboard-hint">
+      <span><kbd>Space</kbd> Start / Pause</span>
+      <span><kbd>L</kbd> Lap</span>
+      <span><kbd>R</kbd> Reset</span>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

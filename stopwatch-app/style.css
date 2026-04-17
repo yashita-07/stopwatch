@@ -1,0 +1,412 @@
+/* ── Reset & base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:           #0a0a14;
+  --surface:      #12111f;
+  --card:         #1a1830;
+  --border:       #2e2a50;
+  --purple:       #8b5cf6;
+  --purple-mid:   #7c3aed;
+  --purple-glow:  #a78bfa;
+  --purple-dim:   #4c1d95;
+  --violet:       #6d28d9;
+  --text:         #f0eeff;
+  --text-muted:   #9b8ec4;
+  --text-dim:     #5b5280;
+  --green:        #34d399;
+  --red:          #f87171;
+  --amber:        #fbbf24;
+}
+
+body {
+  background: var(--bg);
+  min-height: 100vh;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem 4rem;
+}
+
+/* ── Root layout ── */
+.sw-root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 480px;
+}
+
+/* ── Header ── */
+.sw-header { text-align: center; }
+
+.sw-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--purple);
+  margin-bottom: 4px;
+}
+
+.sw-subtitle {
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.08em;
+}
+
+/* ── Clock card ── */
+.sw-clock-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2rem 2.5rem 1.75rem;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.sw-clock-card::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 120px;
+  background: radial-gradient(ellipse at center, rgba(124,58,237,0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* decorative rings */
+.sw-ring {
+  position: absolute;
+  bottom: -80px; right: -80px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  border: 1px solid rgba(139,92,246,0.08);
+  pointer-events: none;
+}
+.sw-ring2 {
+  position: absolute;
+  bottom: -100px; right: -100px;
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  border: 1px solid rgba(139,92,246,0.05);
+  pointer-events: none;
+}
+
+/* ── Status badge ── */
+.sw-status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(139,92,246,0.12);
+  border: 1px solid rgba(139,92,246,0.25);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--purple-glow);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.sw-status-dot .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  transition: background 0.3s;
+}
+
+.sw-status-dot.running .dot {
+  background: var(--green);
+  animation: pulse-dot 1s ease-in-out infinite;
+}
+
+.sw-status-dot.paused .dot {
+  background: var(--amber);
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+/* ── Main time display ── */
+.sw-display {
+  font-size: clamp(3rem, 12vw, 5rem);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.sw-display .ms {
+  font-size: 0.45em;
+  color: var(--purple-glow);
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+/* ── Current lap ── */
+.sw-lap-current {
+  font-size: 13px;
+  color: var(--text-muted);
+  min-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sw-lap-current span {
+  color: var(--purple);
+  font-weight: 600;
+}
+
+/* ── Controls ── */
+.sw-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.sw-btn {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: transform 0.12s, opacity 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.sw-btn:active  { transform: scale(0.96); }
+.sw-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.sw-btn:disabled:active { transform: none; }
+
+.sw-btn-primary {
+  background: linear-gradient(135deg, var(--purple-mid), var(--violet));
+  color: #fff;
+  border-radius: 14px;
+  padding: 0.85rem 2rem;
+  font-size: 15px;
+  min-width: 130px;
+  box-shadow: 0 4px 22px rgba(109,40,217,0.38);
+}
+
+.sw-btn-primary:hover:not(:disabled) { opacity: 0.88; }
+
+.sw-btn-secondary {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: 14px;
+  padding: 0.85rem 1.4rem;
+  font-size: 14px;
+  min-width: 96px;
+}
+
+.sw-btn-secondary:hover:not(:disabled) {
+  background: #211e3a;
+  color: var(--text);
+  border-color: var(--purple-dim);
+}
+
+.sw-btn-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* ── Stats row ── */
+.sw-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+.sw-stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.75rem 0.5rem;
+  text-align: center;
+}
+
+.sw-stat-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+  margin-bottom: 5px;
+}
+
+.sw-stat-value {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--purple-glow);
+  font-variant-numeric: tabular-nums;
+}
+
+.sw-stat-value.best-val { color: var(--green); }
+
+/* ── Divider ── */
+.sw-separator {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  opacity: 0.5;
+}
+
+/* ── Laps section ── */
+.sw-laps-section { width: 100%; }
+
+.sw-laps-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.sw-laps-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+}
+
+.sw-clear-btn {
+  background: none;
+  border: none;
+  font-size: 11px;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-family: inherit;
+  padding: 3px 8px;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.sw-clear-btn:hover {
+  color: var(--red);
+  background: rgba(248,113,113,0.1);
+}
+
+.sw-laps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 300px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.sw-empty-laps {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--text-dim);
+  font-size: 13px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+
+/* ── Lap item ── */
+.sw-lap-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.65rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  animation: lap-in 0.25s ease-out;
+}
+
+@keyframes lap-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.sw-lap-item.best  { border-color: rgba(52,211,153,0.4);  background: rgba(52,211,153,0.05); }
+.sw-lap-item.worst { border-color: rgba(248,113,113,0.3); background: rgba(248,113,113,0.04); }
+
+.sw-lap-num {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-dim);
+  min-width: 54px;
+}
+
+.sw-lap-time {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  flex: 1;
+  text-align: center;
+}
+
+.sw-lap-item.best  .sw-lap-time { color: var(--green); }
+.sw-lap-item.worst .sw-lap-time { color: var(--red);   }
+
+.sw-lap-badge {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 9px;
+  border-radius: 20px;
+  font-weight: 600;
+  min-width: 40px;
+  text-align: center;
+}
+
+.sw-lap-item.best  .sw-lap-badge { background: rgba(52,211,153,0.15); color: var(--green); }
+.sw-lap-item.worst .sw-lap-badge { background: rgba(248,113,113,0.12); color: var(--red);  }
+.sw-lap-item:not(.best):not(.worst) .sw-lap-badge { background: rgba(139,92,246,0.12); color: var(--purple); }
+
+.sw-lap-delta {
+  font-size: 11px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+  min-width: 60px;
+  text-align: right;
+}
+
+/* ── Keyboard hint ── */
+.sw-keyboard-hint {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+kbd {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-family: inherit;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
